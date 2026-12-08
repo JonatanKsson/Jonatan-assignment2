@@ -1,0 +1,221 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100vh;
+}
+
+body {
+    background-image: url(../images/grid1.wave.png);
+    background-attachment:fixed;
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+.header {
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: auto;
+    color: rgb(237, 166, 84);    
+    font-family:"Geist Pixel";
+    font-size: 2rem;
+    text-shadow: 5px 5px 5px black;
+}
+
+#start-screen,
+#game-screen,
+#end-screen {
+    width: 100%;
+    max-width: 500px;
+}
+
+.subtitle { 
+    font-family:"Press Start 2P"; 
+    font-weight: bold;
+    color: black;
+    font-size: 2.5rem;
+    -webkit-text-stroke: 0.3px white;
+}
+
+.instruction {
+    font-family:"Press Start 2P"; 
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 16px;
+    color: black;
+    background-color: rgb(237, 166, 84);
+    box-shadow: 5px 5px 5px black;
+    border: 2px solid black;
+    border-radius: 8px;
+     
+}
+
+#start-screen[hidden] {
+    display: none;
+}
+
+button {
+    box-shadow: 3px 3px 3px black;
+}
+
+button:hover {
+    background-color: rgb(237, 166, 84);
+    box-shadow: none;
+}
+
+#start-button, #exit-button{
+    padding: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family:"Geist Pixel";
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 2px solid black;
+}
+
+#play-again-button, #end-exit-button {
+    padding: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family:"Geist Pixel";
+}
+
+#winner {
+    width:100%;
+    padding: 16px;
+    font-family: "Press Start 2P";
+    font-size: 2.5rem;
+    background-color:rgb(237, 166, 84);
+    border-radius: 10px;
+    border: 2px solid black;
+    box-shadow: 5px 5px 5px black;
+}
+
+#win-text {
+    font-family:"Press Start 2P"; 
+    font-weight: bold;
+    font-size: 2rem;
+    color: black;
+    -webkit-text-stroke: 0.3px white;
+}
+
+#chord-name {
+    margin: 8px;
+    padding: 8px;
+    font-family: "Press Start 2P";
+    font-size: 2.5rem;
+    background-color:rgb(237, 166, 84);
+    box-shadow: 5px 5px 5px black;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-weight:bold;
+}
+
+#progress {
+    font-family: "Geist Pixel";
+    font-size: 1.5rem;
+    color: white;
+    font-weight: bold;
+    background-color: black;
+    border-radius: 10px;
+}
+
+#notes-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items:center;
+    gap: 10px;
+    width: 500px;
+    margin: 0 auto;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 4px solid rgb(237, 166, 84);
+    border-radius:8px;
+}
+
+#notes-container button {
+    padding: 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 8px;
+}
+
+#notes-container button:hover {
+    background-color:rgb(237, 166, 84);
+}
+
+#notes-container button.correct {
+    background-color: green;
+    color: white;
+}
+
+#notes-container button.wrong {
+    background-color: red;
+    color: white;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        font-size: 1.5rem;
+        padding: 8px;
+    }
+
+    #start-screen,
+    #game-screen,
+    #end-screen {
+        width: 100%;
+        max-width: none;
+    }
+
+    .subtitle {
+        font-size: 1.8rem;
+    }
+
+    .instruction {
+        font-size: 0.8rem;
+    }
+
+    #chord-name {
+        font-size: 1.5rem;
+        margin: 16px;
+        padding: 12px;
+    }
+
+    #progress {
+        font-size: 1.1rem;
+    }
+
+    #notes-container {
+        width: 100%;
+        gap: 6px;
+        padding: 10px;
+    }
+
+    #notes-container button {
+        padding: 12px 4px;
+        font-size: 0.85rem;
+    }
+
+    #winner {
+        font-size: 1rem;
+    }
+    #win-text {
+        font-size:1.5rem;
+    }
+}
