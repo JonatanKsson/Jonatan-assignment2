@@ -55,7 +55,6 @@ const possibleChords = [
         name: "F Minor",
         notes: ["F", "Ab", "C"]
     }
-
 ];
 
 const allNotes = [
@@ -65,27 +64,18 @@ const allNotes = [
 ];
 
 const noteValues = {
-    "C": 0,
-    "C#": 1,
-    "Db": 1,
-    "D": 2,
-    "D#": 3,
-    "Eb": 3,
-    "E": 4,
-    "Fb": 4,
-    "F": 5,
-    "E#": 5,
-    "F#": 6,
-    "Gb": 6,
+    "B#": 0, "C": 0, 
+    "C#": 1, "Db": 1, 
+    "D": 2, 
+    "D#": 3, "Eb": 3,
+    "E": 4, "Fb": 4,
+    "F": 5, "E#": 5,
+    "F#": 6, "Gb": 6,
     "G": 7,
-    "G#": 8,
-    "Ab": 8,
+    "G#": 8, "Ab": 8,
     "A": 9,
-    "A#": 10,
-    "Bb": 10,
-    "B": 11,
-    "Cb": 11
-
+    "A#": 10, "Bb": 10,
+    "B": 11, "Cb": 11
 };
 
 let remainingChords = [];
@@ -99,7 +89,6 @@ const endScreen = document.getElementById("end-screen");
 
 const startButton = document.getElementById("start-button");
 const exitButton = document.getElementById("exit-button");
-
 const playAgainButton = document.getElementById("play-again-button");
 const endExitButton = document.getElementById("end-exit-button");
 
@@ -113,13 +102,11 @@ function shuffleChords(array) {
         [array[i], array[randomIndex]] =
         [array[randomIndex], array[i]];
     }
-
 }
 
 function prepareGame() {
     remainingChords = [...possibleChords];
     shuffleChords(remainingChords);
-
 }
 
 allNotes.forEach(note => {
@@ -130,7 +117,6 @@ allNotes.forEach(note => {
         checkNote(note, noteButton);
     });
     notesContainer.appendChild(noteButton);
-
 });
 
 function nextChord() {
@@ -148,9 +134,7 @@ function nextChord() {
     allButtons.forEach(button => {
         button.classList.remove("correct");
         button.classList.remove("wrong");
-
     });
-
 }
 
 function checkNote(note, button) {
@@ -163,7 +147,6 @@ function checkNote(note, button) {
     }
     const isCorrect = currentChord.notes.some(chordNote => {
         return noteValues[chordNote] === selectedValue;
-
     });
     if (isCorrect) {
         selectedNotes.add(selectedValue);
@@ -173,16 +156,13 @@ function checkNote(note, button) {
             setTimeout(() => {
                 nextChord();
             }, 500);
-
         }
     } else {
         button.classList.add("wrong");
         setTimeout(() => {
             button.classList.remove("wrong");
         }, 500);
-
     }
-
 }
 
 function startGame() {
@@ -191,13 +171,11 @@ function startGame() {
     endScreen.hidden = true;
     gameScreen.hidden = false;
     nextChord();
-
 }
 
 function finishGame() {
     gameScreen.hidden = true;
     endScreen.hidden = false;
-
 }
 
 function returnToStart() {
@@ -214,9 +192,7 @@ function returnToStart() {
     allButtons.forEach(button => {
         button.classList.remove("correct");
         button.classList.remove("wrong");
-
     });
-
 }
 
 startButton.addEventListener("click", startGame);
