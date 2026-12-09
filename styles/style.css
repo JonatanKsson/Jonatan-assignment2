@@ -65,11 +65,13 @@ body {
 
 button {
     box-shadow: 3px 3px 3px black;
+    font-weight: bold;
 }
 
 button:hover {
     background-color: rgb(237, 166, 84);
     box-shadow: none;
+    font-weight: normal;
 }
 
 #start-button, #exit-button{
@@ -162,7 +164,6 @@ button:hover {
 
 #notes-container button.wrong {
     background-color: red;
-    color: white;
 }
 
 
@@ -170,48 +171,39 @@ button:hover {
     body {
         padding: 12px;
     }
-
     .header {
         font-size: 1.5rem;
         padding: 8px;
     }
-
     #start-screen,
     #game-screen,
     #end-screen {
         width: 100%;
         max-width: none;
     }
-
     .subtitle {
         font-size: 1.8rem;
     }
-
     .instruction {
         font-size: 0.8rem;
     }
-
     #chord-name {
         font-size: 1.5rem;
         margin: 16px;
         padding: 12px;
     }
-
     #progress {
         font-size: 1.1rem;
     }
-
     #notes-container {
         width: 100%;
         gap: 6px;
         padding: 10px;
     }
-
     #notes-container button {
         padding: 12px 4px;
         font-size: 0.85rem;
     }
-
     #winner {
         font-size: 1rem;
     }

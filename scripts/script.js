@@ -65,37 +65,24 @@ const allNotes = [
 ];
 
 const noteValues = {
-
     "C": 0,
-    "B#": 0,
-
     "C#": 1,
     "Db": 1,
-
     "D": 2,
-
     "D#": 3,
     "Eb": 3,
-
     "E": 4,
     "Fb": 4,
-
     "F": 5,
     "E#": 5,
-
     "F#": 6,
     "Gb": 6,
-
     "G": 7,
-
     "G#": 8,
     "Ab": 8,
-
     "A": 9,
-
     "A#": 10,
     "Bb": 10,
-
     "B": 11,
     "Cb": 11
 
@@ -150,16 +137,13 @@ function nextChord() {
     if (remainingChords.length === 0) {
         finishGame();
         return;
-
     }
     currentChord = remainingChords.pop();
     selectedNotes.clear();
     roundLocked = false;
     chordName.textContent = currentChord.name;
-    const currentNumber =
-        possibleChords.length - remainingChords.length;
-    progressDisplay.textContent =
-        (`${currentNumber} / ${possibleChords.length}`);
+    const currentNumber = possibleChords.length - remainingChords.length;
+    progressDisplay.textContent = (`${currentNumber} / ${possibleChords.length}`);
     const allButtons = notesContainer.querySelectorAll("button");
     allButtons.forEach(button => {
         button.classList.remove("correct");
@@ -219,7 +203,6 @@ function finishGame() {
 function returnToStart() {
     gameScreen.hidden = true;
     endScreen.hidden = true; 
-
     startScreen.hidden = false;
 
     currentChord = null;
@@ -240,8 +223,3 @@ startButton.addEventListener("click", startGame);
 playAgainButton.addEventListener("click", startGame);
 exitButton.addEventListener("click", returnToStart);
 endExitButton.addEventListener("click", returnToStart);
-
-
-
-
-
